@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0"/>
+<meta name="theme-color" content="#6c63ff"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Konten Imigrasi"/>
+<title>PostMudah AI · Konten Humas Imigrasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* =========================================================
+   POSTMUDAH AI — CONTENT ASSISTANT (versi khusus Konten)
+   Struktur: TOKENS → BASE → LAYOUT → KOMPONEN → PANEL → A11Y → RESPONSIVE
+   ========================================================= */
+:root{
+  --bg:#f5f5fb;--surface:#ffffff;--surface2:#f8f8fd;--border:#e7e7f3;--border2:#d5d5ea;
+  --text:#14142b;--text2:#53536f;--text3:#8e8eaa;
+  --accent:#6c63ff;--accent2:#4f46e5;--accent-soft:#efedff;--ring:rgba(108,99,255,.28);
+  --pink:#ec4899;--green:#15803d;--green-soft:#dcfce7;--amber:#b45309;--amber-soft:#fef3c7;--red:#dc2626;--red-soft:#fee2e2;
+  --gpt:#0f8f6f;--gemini:#3b78e7;--flow:#1a73e8;
+  --grad:linear-gradient(135deg,#6c63ff 0%,#8b5cf6 55%,#ec4899 100%);
+  --radius:18px;--radius-sm:12px;--radius-xs:8px;
+  --shadow:0 1px 2px rgba(20,20,43,.04),0 8px 28px rgba(108,99,255,.08);
+  --shadow-lg:0 20px 60px rgba(20,20,43,.18);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --focus:#4f46e5;
+}
+html{font-size:16px;scroll-behavior:smooth;}
+html.font-large{font-size:18.5px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;font-family:var(--font);background:var(--bg);color:var(--text);font-size:.95rem;line-height:1.5;-webkit-font-smoothing:antialiased;}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+button{cursor:pointer;}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+[hidden]{display:none!important;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* SKIP LINK */
+.skip-link{position:absolute;top:-60px;left:0;background:var(--accent);color:#fff;padding:.65rem 1.1rem;border-radius:0 0 10px 0;font-weight:700;z-index:9999;text-decoration:none;transition:top .2s;}
+.skip-link:focus{top:0;}
+
+/* ===== ACCESSIBILITY BAR ===== */
+.a11y-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:.5rem 1rem;display:flex;align-items:center;gap:.45rem;position:sticky;top:0;z-index:120;overflow-x:auto;scrollbar-width:none;}
+.a11y-bar::-webkit-scrollbar{display:none;}
+.a11y-title{font-size:.72rem;font-weight:700;color:var(--text3);margin-right:.2rem;white-space:nowrap;}
+.a11y-btn{display:inline-flex;align-items:center;gap:.3rem;padding:.42rem .8rem;min-height:38px;border-radius:99px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text2);font-size:.75rem;font-weight:700;white-space:nowrap;flex-shrink:0;transition:all .15s;}
+.a11y-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.a11y-btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);}
+.a11y-spacer{flex:1;}
+.a11y-btn.guide{background:var(--text);color:#fff;border-color:var(--text);}
+
+/* ===== HEADER ===== */
+.app-header{max-width:1120px;margin:0 auto;padding:1.4rem 1.25rem .6rem;display:flex;align-items:center;gap:1rem;}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;box-shadow:0 8px 24px rgba(108,99,255,.35);flex-shrink:0;}
+.brand-name{font-size:1.28rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;}
+.brand-name span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.brand-tag{font-size:.86rem;color:var(--text2);margin-top:.15rem;}
+.flow-strip{max-width:1120px;margin:0 auto;padding:.2rem 1.25rem .9rem;display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;}
+.flow-strip::-webkit-scrollbar{display:none;}
+.flow-pill{flex-shrink:0;font-size:.7rem;font-weight:700;color:var(--text2);background:var(--surface);border:1px solid var(--border);padding:.3rem .65rem;border-radius:99px;white-space:nowrap;}
+.flow-arrow{flex-shrink:0;color:var(--text3);font-size:.7rem;align-self:center;}
+
+/* ===== MAIN LAYOUT ===== */
+.wrap{max-width:1120px;margin:0 auto;padding:.4rem 1.25rem 3rem;}
+.panel-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin:.4rem 0 1rem;}
+.panel-title{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;}
+.panel-desc{font-size:.88rem;color:var(--text2);margin-top:.2rem;max-width:620px;}
+.badge-honest{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:var(--green);background:var(--green-soft);padding:.3rem .65rem;border-radius:99px;white-space:nowrap;}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:1.1rem;align-items:start;}
+.col-sticky{position:sticky;top:calc(var(--bar-h,54px) + 16px);}
+
+/* ===== CARD ===== */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem;margin-bottom:1rem;box-shadow:var(--shadow);}
+.step-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;}
+.step-badge{background:var(--accent);color:#fff;font-size:.78rem;font-weight:800;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-label{font-size:1rem;font-weight:800;flex:1;}
+.step-opt{font-size:.68rem;font-weight:700;color:var(--text3);background:var(--surface2);border:1px solid var(--border);padding:.15rem .5rem;border-radius:99px;}
+
+/* ===== OPTION GRIDS ===== */
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.55rem;}
+.opt-grid.cols-2{grid-template-columns:1fr 1fr;}
+.opt{background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:.75rem .7rem;text-align:left;transition:all .15s;min-height:76px;display:flex;flex-direction:column;gap:.15rem;position:relative;}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft);}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--ring);}
+.opt[aria-pressed="true"]::after{content:'✓';position:absolute;top:.45rem;right:.55rem;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.opt-ico{font-size:1.35rem;line-height:1;}
+.opt-label{font-size:.82rem;font-weight:800;line-height:1.25;}
+.opt-desc{font-size:.7rem;color:var(--text3);line-height:1.35;}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;}
+.chip{padding:.5rem .85rem;min-height:40px;border-radius:99px;border:1.5px solid var(--border);background:var(--surface2);font-size:.8rem;font-weight:700;color:var(--text2);transition:all .15s;}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.45rem;}
+.check{display:flex;align-items:center;gap:.55rem;padding:.6rem .75rem;border:1.5px solid var(--border);border-radius:var(--radius-xs);background:var(--surface2);font-size:.8rem;font-weight:600;cursor:pointer;min-height:44px;}
+.check:hover{border-color:var(--accent);}
+.check input{width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;}
+.subopts{margin-top:.9rem;padding:.9rem;border-radius:var(--radius-sm);background:var(--surface2);border:1px dashed var(--border2);}
+.subopts-title{font-size:.78rem;font-weight:800;color:var(--text2);margin-bottom:.55rem;}
+
+/* ===== FORM ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+.field{display:flex;flex-direction:column;gap:.35rem;min-width:0;}
+.field.full{grid-column:1/-1;}
+.label-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.label{font-size:.82rem;font-weight:800;}
+.label small{font-weight:600;color:var(--text3);}
+.hint{font-size:.72rem;color:var(--text3);line-height:1.4;}
+.input,.select,.textarea{width:100%;padding:.75rem .85rem;border:1.5px solid var(--border2);border-radius:var(--radius-xs);background:var(--surface);font-size:.9rem;outline:none;transition:border-color .15s,box-shadow .15s;min-height:46px;}
+.textarea{resize:vertical;min-height:72px;line-height:1.5;}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring);}
+.select{appearance:none;cursor:pointer;padding-right:2.3rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b8a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;}
+.btn-mini{display:inline-flex;align-items:center;gap:.25rem;padding:.3rem .65rem;min-height:32px;border-radius:99px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent2);font-size:.7rem;font-weight:800;white-space:nowrap;}
+.btn-mini:hover{background:var(--accent);color:#fff;}
+.color-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.color-input{width:46px;height:46px;border:1.5px solid var(--border2);border-radius:var(--radius-xs);padding:3px;background:var(--surface);cursor:pointer;}
+.swatch{width:34px;height:34px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--border2);cursor:pointer;}
+.swatch:hover{transform:scale(1.08);}
+
+/* ===== PROMPT BOX ===== */
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap;}
+.prompt-head .label{font-size:.85rem;}
+.prompt-tools{display:flex;gap:.35rem;flex-wrap:wrap;}
+.prompt-box{width:100%;min-height:260px;max-height:460px;padding:.85rem .95rem;border:1.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);font-size:.8rem;line-height:1.6;resize:vertical;outline:none;color:var(--text);font-family:var(--font);}
+.prompt-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring);background:var(--surface);}
+.prompt-meta{display:flex;justify-content:space-between;gap:.5rem;font-size:.7rem;color:var(--text3);margin-top:.35rem;flex-wrap:wrap;}
+.dirty-note{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .75rem;margin-bottom:.5rem;border-radius:var(--radius-xs);background:var(--amber-soft);color:var(--amber);font-size:.76rem;font-weight:700;flex-wrap:wrap;}
+.dirty-note button{border:none;background:var(--amber);color:#fff;font-weight:800;font-size:.72rem;padding:.35rem .7rem;border-radius:99px;min-height:32px;}
+
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.8rem;}
+.btn{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.85rem 1rem;min-height:52px;border:none;border-radius:var(--radius-sm);font-size:.9rem;font-weight:800;transition:transform .12s,box-shadow .12s,background .12s;text-align:center;line-height:1.2;}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,20,43,.14);}
+.btn:active{transform:scale(.98);}
+.btn.full{grid-column:1/-1;}
+.btn-gpt{background:var(--gpt);color:#fff;}
+.btn-gemini{background:var(--gemini);color:#fff;}
+.btn-copy{background:var(--accent);color:#fff;}
+.btn-flow{background:var(--flow);color:#fff;}
+.btn-hero{background:var(--grad);color:#fff;font-size:1rem;min-height:60px;letter-spacing:.01em;box-shadow:0 8px 24px rgba(108,99,255,.3);}
+.btn-outline{background:var(--surface);color:var(--text);border:1.5px solid var(--border2);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.btn small{display:block;font-size:.66rem;font-weight:600;opacity:.9;}
+.honest-note{margin-top:.7rem;padding:.65rem .8rem;border-radius:var(--radius-xs);background:var(--surface2);border:1px solid var(--border);font-size:.74rem;color:var(--text2);line-height:1.5;}
+.honest-note strong{color:var(--text);}
+
+/* ===== QUICK ===== */
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem;}
+.quick-btn{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:.75rem;text-align:left;transition:all .15s;min-height:80px;}
+.quick-btn:hover{border-color:var(--accent);background:var(--accent-soft);}
+.quick-ico{font-size:1.2rem;}
+.quick-label{font-size:.78rem;font-weight:800;margin-top:.2rem;line-height:1.3;}
+.quick-plat{font-size:.68rem;color:var(--accent2);font-weight:700;margin-top:.15rem;}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(20,20,43,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.modal-overlay.open{opacity:1;pointer-events:auto;}
+.modal{background:var(--surface);border-radius:22px;width:100%;max-width:640px;max-height:90vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);transform:translateY(16px);transition:transform .2s;}
+.modal-overlay.open .modal{transform:none;}
+.modal-head{display:flex;align-items:center;gap:.6rem;padding:1rem 1.15rem;border-bottom:1px solid var(--border);}
+.modal-head h2{font-size:1.05rem;font-weight:800;flex:1;line-height:1.3;}
+.modal-close{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);font-size:1.1rem;flex-shrink:0;}
+.modal-body{padding:1.05rem 1.15rem;overflow-y:auto;}
+.modal-foot{padding:.85rem 1.15rem;border-top:1px solid var(--border);display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;}
+.modal-foot .btn{min-height:46px;font-size:.84rem;flex:1 1 160px;}
+.g-step{display:flex;gap:.75rem;margin-bottom:.95rem;align-items:flex-start;}
+.g-num{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.g-num.ok{background:var(--green);}
+.g-title{font-size:.88rem;font-weight:800;margin-bottom:.15rem;}
+.g-desc{font-size:.8rem;color:var(--text2);line-height:1.55;}
+.g-desc strong{color:var(--text);}
+.g-tip{padding:.75rem .85rem;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--accent2);font-size:.78rem;line-height:1.55;margin-top:.6rem;}
+.g-tip.green{background:var(--green-soft);color:var(--green);}
+.g-tabs{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem;}
+.inline-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem;}
+.ph-fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.9rem;}
+.lib-result{white-space:pre-wrap;font-size:.76rem;line-height:1.55;padding:.75rem;border-radius:var(--radius-xs);background:var(--surface2);border:1px solid var(--border);max-height:220px;overflow:auto;}
+.dev-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;background:#14142b;color:#e9e9ff;padding:.7rem;border-radius:var(--radius-xs);white-space:pre-wrap;line-height:1.5;margin-top:.4rem;}
+
+/* ===== TOAST & SPEAKING ===== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#14142b;color:#fff;padding:.75rem 1.2rem;border-radius:16px;font-size:.84rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:700;max-width:min(92vw,560px);text-align:center;line-height:1.4;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
+
+.footer{text-align:center;font-size:.74rem;color:var(--text3);padding:1.2rem 1rem 1rem;}
+
+/* ===== HIGH CONTRAST ===== */
+body.high-contrast{
+  --bg:#000;--surface:#0d0d0d;--surface2:#1a1a1a;--border:#ffffff;--border2:#ffffff;
+  --text:#fff;--text2:#f0f0f0;--text3:#d0d0d0;
+  --accent:#4b42f5;--accent2:#c9c6ff;--accent-soft:#1f1b4d;--ring:rgba(255,212,0,.6);
+  --green:#7dff9b;--green-soft:#0b2e15;--amber:#ffd400;--amber-soft:#2e2600;--red:#ff6b6b;--red-soft:#3a0d0d;
+  --focus:#ffd400;--gpt:#087a5e;--gemini:#2459c9;--flow:#1559c0;
+}
+body.high-contrast .brand-name span{color:#fff;background:none;}
+body.high-contrast .a11y-btn.guide{background:#fff;color:#000;}
+body.high-contrast .chip[aria-pressed="true"],body.high-contrast .a11y-btn[aria-pressed="true"]{background:#ffd400;color:#000;border-color:#ffd400;}
+body.high-contrast .opt[aria-pressed="true"]{border-color:#ffd400;}
+
+/* ===== RESPONSIVE (mobile-first tweaks) ===== */
+@media (max-width:960px){
+  .studio-grid{grid-template-columns:1fr;}
+  .col-sticky{position:static;}
+}
+@media (max-width:720px){
+  .a11y-title{display:none;}
+  .app-header{padding:1rem 1rem .4rem;}
+  .logo{width:44px;height:44px;border-radius:13px;font-size:.92rem;}
+  .brand-name{font-size:1.05rem;}
+  .brand-tag{font-size:.76rem;}
+  .flow-strip{padding:.2rem 1rem .6rem;}
+  .wrap{padding:.2rem .85rem 2rem;}
+  .panel-intro{flex-direction:column;gap:.5rem;}
+  .panel-title{font-size:1.15rem;}
+  .card{padding:1rem .9rem;border-radius:16px;}
+  .form-grid{grid-template-columns:1fr;}
+  .opt-grid{grid-template-columns:1fr 1fr;}
+  .input,.select,.textarea{font-size:16px;} /* cegah auto-zoom iOS */
+  .prompt-box{font-size:14px;min-height:220px;}
+  .action-row{grid-template-columns:1fr;}
+  .toast{bottom:20px;}
+  .modal-overlay{align-items:flex-end;padding:0;}
+  .modal{border-radius:22px 22px 0 0;max-height:92vh;}
+  .quick-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:380px){
+  .opt-grid,.quick-grid{grid-template-columns:1fr 1fr;gap:.4rem;}
+  .opt{padding:.6rem .55rem;}
+  .opt-label{font-size:.76rem;}
+}
+</style>
+</head>
+<body>
+
+<a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+<!-- ===== ACCESSIBILITY BAR (fitur lama dipertahankan) ===== -->
+<div class="a11y-bar" role="toolbar" aria-label="Pengaturan aksesibilitas">
+  <span class="a11y-title" aria-hidden="true">♿ Akses:</span>
+  <button class="a11y-btn" id="btn-font" type="button" aria-pressed="false" aria-label="Perbesar ukuran teks">🔡 Teks Besar</button>
+  <button class="a11y-btn" id="btn-contrast" type="button" aria-pressed="false" aria-label="Aktifkan mode kontras tinggi">🌓 Kontras Tinggi</button>
+  <span class="a11y-spacer"></span>
+  <button class="a11y-btn guide" id="btn-guide" type="button" aria-haspopup="dialog" aria-label="Buka panduan cara pakai">📖 Panduan</button>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="app-header">
+  <div class="logo" aria-hidden="true">PM</div>
+  <div>
+    <h1 class="brand-name">PostMudah AI <span>Konten Humas Imigrasi</span></h1>
+  </div>
+</header>
+<main class="wrap" id="konten-utama">
+
+<!-- =====================================================
+     A. AI CONTENT ASSISTANT
+     ===================================================== -->
+<section class="panel" id="panel-konten" aria-labelledby="konten-title">
+
+  <div class="studio-grid">
+    <div>
+      <div class="card">
+        <div class="step-row"><span class="step-badge">1</span><h3 class="step-label">Kamu butuh bantuan apa?</h3></div>
+        <div class="opt-grid" id="grid-fitur" data-bind="konten.fitur" role="group" aria-label="Pilih jenis bantuan konten"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-row"><span class="step-badge">2</span><h3 class="step-label">Isi info konten</h3></div>
+        <div class="form-grid">
+          <div class="field">
+            <div class="label-row"><label class="label" for="k-bisnis">Unit kerja / akun</label></div>
+            <input class="input" id="k-bisnis" data-bind="konten.bisnis" placeholder="Contoh: Kantor Imigrasi Bandung"/>
+          </div>
+          <div class="field">
+            <div class="label-row"><label class="label" for="k-produk">Topik / layanan</label></div>
+            <input class="input" id="k-produk" data-bind="konten.produk" placeholder="Contoh: pembuatan paspor lewat M-Paspor"/>
+          </div>
+          <div class="field full">
+            <div class="label-row"><label class="label" for="k-target">Target audiens</label></div>
+            <input class="input" id="k-target" data-bind="konten.target" placeholder="Contoh: calon jemaah umrah, pekerja migran, pelajar"/>
+          </div>
+          <div class="field">
+            <label class="label" for="k-platform">Platform</label>
+            <select class="select" id="k-platform" data-bind="konten.platform"></select>
+          </div>
+          <div class="field">
+            <label class="label" for="k-tujuan">Tujuan konten</label>
+            <select class="select" id="k-tujuan" data-bind="konten.tujuan"></select>
+          </div>
+          <div class="field full">
+            <span class="label" id="lbl-gaya">Gaya bahasa</span>
+            <div class="chips" id="chips-gaya" data-bind="konten.gaya" role="group" aria-labelledby="lbl-gaya"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-row"><span class="step-badge">⚡</span><h3 class="step-label">Langsung Gas</h3></div>
+        <div class="quick-grid" id="quick-grid" role="group" aria-label="Pilihan prompt cepat"></div>
+      </div>
+    </div>
+
+    <div class="col-sticky">
+      <div class="card" id="card-prompt-konten">
+        <div class="step-row"><span class="step-badge">3</span><h3 class="step-label">Prompt siap</h3></div>
+        <div class="dirty-note" id="dirty-konten" hidden><span>✏️ Prompt sudah kamu edit. Input baru belum dipakai.</span><button type="button" data-rebuild="konten">Susun Ulang</button></div>
+        <div class="prompt-head">
+          <label class="label" for="prompt-konten">Prompt</label>
+          
+        </div>
+        <textarea class="prompt-box" id="prompt-konten" spellcheck="false" aria-describedby="meta-konten"></textarea>
+        <div class="prompt-meta" id="meta-konten"><span data-count="prompt-konten"></span></div>
+        <div class="action-row">
+          <button class="btn btn-gpt" type="button" data-send="chatgpt" data-src="prompt-konten">🤖 Buka di ChatGPT</button>
+          <button class="btn btn-gemini" type="button" data-send="gemini" data-src="prompt-konten">✨ Buka di Gemini</button>
+          <button class="btn btn-copy full" type="button" data-copy="prompt-konten">📋 Salin Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">PostMudah AI 🇮🇩</footer>
+</main>
+
+<!-- ===== MODAL GENERIK ===== -->
+<div class="modal-overlay" id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head"><h2 id="modal-title">Panduan</h2><button class="modal-close" type="button" id="modal-close" aria-label="Tutup">✕</button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   KONFIGURASI
+   Aplikasi menyusun prompt di perangkat, lalu membuka ChatGPT
+   atau Gemini. Tidak ada API key dan tidak ada backend.
+   ========================================================= */
+const CONFIG = {
+  urls: {
+    chatgpt: 'https://chatgpt.com/',
+    gemini: 'https://gemini.google.com/app'
+  },
+  maxPrefillChars: 12000,      // di atas ini, ChatGPT dibuka tanpa prompt (pakai clipboard saja)
+  shortQueryChars: 1500,       // prompt pendek pakai ?q=, prompt panjang pakai #?q= (lebih andal)
+  storageKey: 'postmudah-imigrasi-v1'
+};
+
+/* =========================================================
+   UTIL
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const getPath = (o,p) => p.split('.').reduce((a,k)=>a==null?undefined:a[k], o);
+const setPath = (o,p,v) => { const ks=p.split('.'); const last=ks.pop(); const t=ks.reduce((a,k)=>(a[k]??=( {} )),o); t[last]=v; };
+const fmtSize = b => b>1048576 ? (b/1048576).toFixed(1)+' MB' : Math.round(b/1024)+' KB';
+const debounce = (fn, ms) => { let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms); }; };
+
+let toastTimer;
+function toast(msg, ms=3200){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), ms);
+}
+
+/* Salin teks: sinkron dulu (aman sebelum pindah tab), lalu Clipboard API */
+function copySync(text){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus({preventScroll:true}); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+async function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+  }
+  return copySync(text);
+}
+function copyForHandoff(text){
+  const ok = copySync(text);
+  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(text).catch(()=>{}); }
+  return ok;
+}
+function openTab(url){
+  const w = window.open(url, '_blank');
+  if(w){ try{ w.opener = null; }catch(e){} return true; }
+  return false;
+}
+
+/* =========================================================
+   STATE + PENYIMPANAN LOKAL
+   ========================================================= */
+const DEFAULT_STATE = {
+  konten:{fitur:'kalender',bisnis:'',produk:'',target:'',platform:'Instagram',tujuan:'sosialisasi',gaya:'semiformal'},
+  prefs:{font:false,contrast:false}
+};
+function deepMerge(base, add){
+  if(typeof base!=='object'||base===null||Array.isArray(base)) return add===undefined?base:add;
+  const out={...base};
+  if(add && typeof add==='object') for(const k of Object.keys(add)) out[k] = (k in base) ? deepMerge(base[k], add[k]) : add[k];
+  return out;
+}
+let S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+try{ const raw = localStorage.getItem(CONFIG.storageKey); if(raw) S = deepMerge(S, JSON.parse(raw)); }catch(e){}
+const saveNow = ()=>{ try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); }catch(e){} };
+const save = debounce(saveNow, 300);
+window.addEventListener('pagehide', saveNow);
+
+/* =========================================================
+   DATA: AI CONTENT ASSISTANT
+   ========================================================= */
+const PLATFORMS = {
+  'Instagram':{fmt:'Reels, carousel, foto feed, dan Story',formats:'Reels / Carousel / Foto / Story',note:'carousel cocok untuk edukasi prosedur yang disimpan, Reels untuk jangkauan, Story untuk pengumuman cepat dan interaksi',hashtag:true},
+  'TikTok':{fmt:'video vertikal 15–60 detik',formats:'Video / Photo mode / Live',note:'3 detik pertama menentukan, pakai teks di layar, bahasa lebih luwes tanpa mengurangi akurasi informasi',hashtag:true},
+  'Facebook':{fmt:'post foto/teks, video, dan grup komunitas',formats:'Foto / Video / Teks / Album',note:'audiens cenderung lebih dewasa, informasi lengkap dan jelas lebih dihargai',hashtag:true},
+  'X (Twitter)':{fmt:'post teks singkat dan utas (thread)',formats:'Post / Utas / Foto',note:'kalimat padat, maksimal 280 karakter per post, cocok untuk pengumuman cepat dan klarifikasi',hashtag:true},
+  'YouTube Shorts':{fmt:'video vertikal maksimal 60 detik',formats:'Shorts / Postingan komunitas',note:'judul jelas, cocok untuk tutorial singkat layanan',hashtag:true},
+  'WhatsApp Channel':{fmt:'pesan saluran WhatsApp dan Status',formats:'Pesan saluran / Status',note:'singkat, langsung ke inti, tanpa hashtag, sertakan tautan resmi',hashtag:false},
+  'Website / Rilis Berita':{fmt:'berita di situs resmi dan siaran pers untuk media',formats:'Berita / Siaran pers',note:'bahasa baku, struktur piramida terbalik, memuat 5W+1H dan kutipan pejabat',hashtag:false}
+};
+const GOALS = {
+  sosialisasi:{l:'Sosialisasi layanan',cta:'ajakan memakai layanan resmi (aplikasi/situs resmi atau datang ke kantor imigrasi)'},
+  edukasi:{l:'Edukasi prosedur & persyaratan',cta:'ajakan menyimpan konten dan bertanya lewat kanal resmi'},
+  imbauan:{l:'Imbauan / peringatan (calo, penipuan, TPPO)',cta:'ajakan melapor lewat kanal pengaduan resmi dan hanya mengurus lewat jalur resmi'},
+  pengumuman:{l:'Pengumuman (jadwal, perubahan layanan)',cta:'ajakan mencatat jadwal dan membagikan informasi ke keluarga/teman'},
+  kegiatan:{l:'Publikasi kegiatan',cta:'ajakan mengikuti akun resmi untuk informasi kegiatan berikutnya'},
+  klarifikasi:{l:'Klarifikasi hoaks',cta:'ajakan mengecek informasi hanya dari kanal resmi dan ikut menyebarkan klarifikasi'},
+  citra:{l:'Apresiasi & capaian layanan',cta:'ajakan memberi penilaian/ulasan layanan dan mengikuti akun resmi'}
+};
+const TONES = {formal:{l:'🏛️ Formal',d:'formal dan baku sesuai kaidah bahasa Indonesia'},semiformal:{l:'🤝 Semiformal',d:'semiformal, ramah, dan mudah dipahami masyarakat umum'},santai:{l:'😄 Santai',d:'santai dan dekat dengan anak muda, tetap sopan dan akurat'},hangat:{l:'🤗 Hangat',d:'hangat dan empatik, menenangkan masyarakat'},tegas:{l:'⚠️ Tegas',d:'tegas dan jelas untuk imbauan, tanpa menakut-nakuti'}};
+
+const FITUR = {
+  kalender:{icon:'📅',l:'Kalender Konten',build:c=>`TUGAS
+Buatkan kalender konten ${c.s.platform} untuk 4 minggu ke depan.
+
+YANG SAYA BUTUHKAN
+1. Frekuensi posting ideal per minggu untuk akun humas instansi, beserta alasannya.
+2. Jam posting yang disarankan sebagai titik awal, plus cara mengeceknya lewat Insight/Analytics.
+3. 4–5 pilar konten (misalnya edukasi layanan, imbauan, publikasi kegiatan, apresiasi/capaian, interaksi publik) dan porsinya.
+4. Tabel kalender: Minggu | Hari | Pilar | Judul Konten | Format (${c.P.formats}) | Hook pembuka | CTA.
+5. Tandai momen relevan bulan ini (misalnya musim liburan, musim haji/umrah, Hari Bhakti Imigrasi 26 Januari, hari besar nasional) dan ide konten untuk momen tersebut.
+6. Tips produksi batch untuk tim humas yang kecil.
+
+FORMAT HASIL
+Tabel rapi yang bisa langsung disalin ke Google Sheets, lalu ringkasan poin di bawahnya.`},
+  ide:{icon:'💡',l:'Ide Konten',build:c=>`TUGAS
+Carikan 8 ide konten ${c.s.platform} tentang ${c.topic} untuk minggu ini.
+
+UNTUK SETIAP IDE
+- Judul / angle yang spesifik
+- Format (${c.P.formats})
+- Hook pembuka 1 kalimat
+- Alasan ide ini relevan untuk target audiens
+- Bahan yang perlu disiapkan (foto/video/data apa)
+- CTA di akhir konten
+
+Campurkan pilar: edukasi prosedur, imbauan, behind the scene pelayanan, testimoni masyarakat, dan konten interaktif (kuis, tanya jawab).
+
+FORMAT HASIL
+Tabel: No | Ide | Format | Hook | Alasan | Bahan | CTA.`},
+  caption:{icon:'✍️',l:'Caption Postingan',build:c=>`TUGAS
+Tuliskan 5 caption ${c.s.platform} tentang ${c.topic}, masing-masing dengan pendekatan berbeda:
+1. Informatif langsung (poin-poin jelas)
+2. Tanya jawab (pertanyaan yang sering diajukan masyarakat)
+3. Cerita singkat (pengalaman pemohon/petugas, tanpa data pribadi)
+4. Langkah demi langkah
+5. Ringan dan interaktif (mengajak komentar)
+
+SYARAT
+- Kalimat pertama harus membuat orang berhenti scroll.
+- Gaya bahasa ${c.T.d}.
+- Informasi akurat dan mudah dipahami awam.
+- Tutup dengan ${c.G.cta}.
+${c.P.hashtag ? '- Di bawah tiap caption, beri 5–8 hashtag yang relevan (gabungkan hashtag instansi dengan hashtag topik).' : '- Jangan pakai hashtag. Buat juga versi super singkat (maks 2 baris).'}`},
+  rilis:{icon:'📰',l:'Siaran Pers',build:c=>`TUGAS
+Tuliskan siaran pers / berita untuk situs resmi tentang ${c.topic}.
+
+STRUKTUR
+- Judul berita (maks 12 kata) + 2 alternatif judul
+- Dateline (KOTA – tanggal)
+- Lead: paragraf pembuka yang memuat 5W+1H
+- Isi dengan pola piramida terbalik (paling penting di atas)
+- 1–2 kutipan pejabat (beri placeholder [Nama, Jabatan] dan tulis kutipan yang wajar untuk disetujui)
+- Paragraf penutup berisi informasi layanan/kanal resmi
+- Ringkasan 2 kalimat untuk dibagikan di media sosial
+
+CATATAN
+Bahasa baku, objektif, tidak berlebihan. Jangan mengarang angka, nama, atau tanggal. Pakai placeholder [..] untuk data yang belum saya berikan.`},
+  hook:{icon:'🎯',l:'Hook Video',build:c=>`TUGAS
+Buatkan 10 hook pembuka video ${c.s.platform} tentang ${c.topic}.
+
+VARIASIKAN JENISNYA
+Pertanyaan, salah kaprah yang sering terjadi, fakta menarik, POV pemohon, "jangan lakukan ini", angka/list, dan before–after (antre lama vs layanan online).
+
+UNTUK SETIAP HOOK
+- Kalimat yang diucapkan (maks 12 kata)
+- Teks di layar (maks 6 kata)
+- Visual di 3 detik pertama
+- Alasan singkat kenapa ini membuat orang menonton sampai habis
+
+FORMAT HASIL
+Tabel: No | Jenis | Ucapan | Teks di layar | Visual | Alasan.`},
+  edukasi:{icon:'📚',l:'Carousel Edukasi',build:c=>`TUGAS
+Buatkan konten carousel edukasi ${c.s.platform} 7–8 slide tentang ${c.topic}.
+
+UNTUK SETIAP SLIDE
+- Judul slide (maks 6 kata)
+- Isi (maks 30 kata, bahasa awam)
+- Saran visual/ikon
+
+ALUR
+Slide 1 = hook kuat, slide tengah = langkah/persyaratan berurutan, slide akhir = kanal resmi + CTA (${c.G.cta}).
+Tambahkan caption pendamping${c.P.hashtag?' dan 5–8 hashtag':''}.
+
+CATATAN
+Untuk persyaratan, biaya, dan durasi layanan yang belum saya berikan, tulis placeholder [cek ketentuan terbaru] agar tim bisa memverifikasi.`},
+  klarifikasi:{icon:'🛡️',l:'Imbauan & Klarifikasi Hoaks',build:c=>`TUGAS
+Buatkan konten imbauan / klarifikasi untuk ${c.s.platform} tentang ${c.topic}.
+
+YANG SAYA BUTUHKAN
+1. Judul tegas dengan label yang jelas (misalnya "IMBAUAN" atau "HOAKS/FAKTA")
+2. Penjelasan singkat: apa yang beredar / modus yang terjadi, lalu fakta yang benar
+3. 3–5 poin cara masyarakat melindungi diri
+4. Kanal resmi untuk cek informasi dan pengaduan (pakai placeholder [kanal resmi] jika belum saya berikan)
+5. Caption ${c.s.platform} siap pakai
+6. Versi singkat untuk Story / pesan WhatsApp
+
+CATATAN
+Tegas tapi tidak menakut-nakuti, tidak menyudutkan pihak tertentu, dan tidak menyebarkan ulang isi hoaks secara utuh.`},
+  kampanye:{icon:'📣',l:'Strategi Kampanye',build:c=>`TUGAS
+Susun strategi kampanye sosialisasi 30 hari tentang ${c.topic} dengan fokus di ${c.s.platform}.
+
+ISI STRATEGI
+1. Pesan kunci (1 kalimat) dan 3 pesan pendukung
+2. Segmentasi audiens dan kebutuhan informasinya
+3. Timeline per minggu (minggu 1–4): tema, format konten, dan kanal
+4. Ide kolaborasi (pemda, sekolah/kampus, komunitas, media lokal, influencer lokal)
+5. Indikator keberhasilan sederhana (jangkauan, interaksi, pertanyaan masuk) dan target realistis
+6. Risiko komunikasi yang perlu diantisipasi beserta respons yang disiapkan
+
+FORMAT HASIL
+Judul per bagian, poin-poin singkat, dan satu tabel timeline.`},
+  faq:{icon:'💬',l:'Balasan DM & Komentar',build:c=>`TUGAS
+Buatkan template balasan DM dan komentar ${c.s.platform} tentang ${c.topic}.
+
+YANG SAYA BUTUHKAN
+- 10 pertanyaan yang paling sering ditanyakan masyarakat beserta template jawabannya
+- 5 template untuk komentar keluhan/kritik (empatik, tidak defensif, mengarahkan ke kanal pengaduan resmi)
+- 3 template untuk komentar yang mengandung informasi keliru
+- 3 template untuk apresiasi/ucapan terima kasih
+
+SYARAT
+Ramah, singkat (maks 3 kalimat), tidak meminta data pribadi seperti nomor paspor di kolom komentar, dan selalu mengarahkan ke kanal resmi. Untuk detail persyaratan/biaya pakai placeholder [cek ketentuan terbaru].`},
+  brief:{icon:'🎬',l:'Naskah Video',build:c=>`TUGAS
+Buatkan naskah video ${c.s.platform} 30–60 detik tentang ${c.topic}.
+
+ISI
+→ Judul dan angle
+→ Pesan utama (1 kalimat)
+→ Naskah per adegan dalam tabel: detik | visual | ucapan/voice over | teks di layar
+→ Shot list yang bisa direkam petugas dengan HP
+→ Caption${c.P.hashtag?' + hashtag':''} siap pakai
+→ CTA penutup: ${c.G.cta}
+
+CATATAN
+Jangan menampilkan data pribadi pemohon (wajah tanpa izin, nomor paspor, dokumen).`}
+};
+
+const QUICK = [
+  {icon:'📅',l:'Kalender konten 1 bulan',plat:'Instagram',fitur:'kalender',tujuan:'sosialisasi'},
+  {icon:'💡',l:'Ide konten minggu ini',plat:'TikTok',fitur:'ide',tujuan:'edukasi'},
+  {icon:'✍️',l:'Caption sosialisasi M-Paspor',plat:'Instagram',fitur:'caption',tujuan:'sosialisasi',topik:'pengajuan paspor lewat aplikasi M-Paspor'},
+  {icon:'🎯',l:'Hook video edukasi',plat:'TikTok',fitur:'hook',tujuan:'edukasi'},
+  {icon:'📰',l:'Siaran pers kegiatan',plat:'Website / Rilis Berita',fitur:'rilis',tujuan:'kegiatan'},
+  {icon:'📚',l:'Carousel cara buat paspor',plat:'Instagram',fitur:'edukasi',tujuan:'edukasi',topik:'cara membuat paspor baru'},
+  {icon:'🛡️',l:'Imbauan waspada calo',plat:'Instagram',fitur:'klarifikasi',tujuan:'imbauan',topik:'waspada calo dan penipuan pengurusan paspor'},
+  {icon:'📣',l:'Kampanye sosialisasi 30 hari',plat:'Instagram',fitur:'kampanye',tujuan:'sosialisasi'},
+  {icon:'💬',l:'Template balas DM & komentar',plat:'Instagram',fitur:'faq',tujuan:'edukasi'},
+  {icon:'🎬',l:'Naskah video layanan',plat:'TikTok',fitur:'brief',tujuan:'sosialisasi'}
+];
+
+function promptKonten(s){
+  const P=PLATFORMS[s.platform]||PLATFORMS.Instagram, G=GOALS[s.tujuan]||GOALS.sosialisasi, T=TONES[s.gaya]||TONES.semiformal;
+  const kosong='(belum diisi — pilih yang paling relevan untuk layanan keimigrasian dan sebutkan asumsimu)';
+  const topic = s.produk || 'layanan keimigrasian';
+  const body = FITUR[s.fitur].build({s,P,G,T,topic});
+  return `Kamu adalah spesialis komunikasi publik dan media sosial untuk instansi pemerintah, khususnya humas keimigrasian di bawah Kementerian Imigrasi dan Pemasyarakatan Republik Indonesia (Direktorat Jenderal Imigrasi).
+
+KONTEKS
+- Unit kerja / akun: ${s.bisnis || kosong}
+- Topik / layanan: ${s.produk || kosong}
+- Target audiens: ${s.target || 'masyarakat umum'}
+- Platform: ${s.platform} (${P.fmt})
+- Tujuan konten: ${G.l}
+- Gaya bahasa: ${T.d}
+
+${body}
+
+ATURAN
+- Informasi harus akurat. Jangan mengarang persyaratan, biaya, dasar hukum, angka, nama pejabat, atau tanggal. Jika belum ada datanya, tulis placeholder [cek ketentuan terbaru] agar diverifikasi tim.
+- Arahkan masyarakat hanya ke kanal resmi (situs resmi berakhiran .go.id, aplikasi resmi, akun media sosial resmi, atau kantor imigrasi).
+- Netral, inklusif, tidak politis, dan tidak menyudutkan kelompok atau negara tertentu.
+- Jangan menampilkan atau meminta data pribadi (nomor paspor, NIK, foto dokumen).
+- Sesuaikan dengan karakter ${s.platform}: ${P.note}.
+- Arahkan CTA ke: ${G.cta}.
+- Kalau ada info penting yang kurang, tetap berikan hasil terbaikmu dulu, lalu ajukan maksimal 3 pertanyaan singkat di akhir.`;
+}
+
+/* =========================================================
+   PANDUAN
+   ========================================================= */
+const GUIDE_STEPS = [
+  ['Pilih kebutuhan','Misalnya <strong>📅 Kalender Konten</strong>, <strong>📰 Siaran Pers</strong>, atau <strong>🛡️ Imbauan & Klarifikasi Hoaks</strong>.'],
+  ['Isi info konten','Unit kerja, topik/layanan, dan target audiens. Boleh singkat.'],
+  ['Pilih platform, tujuan & gaya bahasa','Prompt menyesuaikan otomatis.'],
+  ['Kirim ke AI','<strong>Buka di ChatGPT</strong>: prompt terisi otomatis. <strong>Gemini</strong>: prompt disalin, lalu tempel.'],
+  ['Cek ulang sebelum posting','Ganti semua placeholder <strong>[cek ketentuan terbaru]</strong> dengan data resmi yang sudah diverifikasi.']
+];
+function openGuide(){
+  const html = `
+    ${GUIDE_STEPS.map((s,i)=>`<div class="g-step"><div class="g-num">${i+1}</div><div><div class="g-title">${s[0]}</div><div class="g-desc">${s[1]}</div></div></div>`).join('')}
+    <div class="g-tip green">🔒 Prompt disusun di perangkatmu. Jawaban AI dibuat oleh ChatGPT atau Gemini memakai akunmu sendiri. Selalu verifikasi data layanan sebelum dipublikasikan.</div>
+    <div class="g-tip">📱 <strong>Simpan ke layar utama HP:</strong> di Chrome Android ketuk menu titik tiga (⋮) → <em>"Tambahkan ke layar utama"</em>. Di iPhone Safari ketuk ikon bagikan (□↑) → <em>"Tambahkan ke Layar Utama"</em>.</div>
+    <div class="g-tip">♿ <strong>Aksesibilitas:</strong> 🔡 <strong>Teks Besar</strong> dan 🌓 <strong>Kontras Tinggi</strong> di bagian atas membuat layar lebih mudah dibaca. Tekan <strong>Esc</strong> untuk menutup jendela ini.</div>`;
+  openModal('📖 Cara Pakai', html, [{l:'Mengerti 👍',cls:'btn-outline',fn:closeModal}]);
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function optHTML(v, icon, l, d){ return `<button class="opt" type="button" data-value="${v}" aria-pressed="false"><span class="opt-ico" aria-hidden="true">${icon}</span><span class="opt-label">${l}</span></button>`; }
+function chipHTML(v, l){ return `<button class="chip" type="button" data-value="${v}" aria-pressed="false">${l}</button>`; }
+function buildStatic(){
+  $('#grid-fitur').innerHTML = Object.entries(FITUR).map(([k,f])=>optHTML(k,f.icon,f.l,f.d)).join('');
+  $('#k-platform').innerHTML = Object.keys(PLATFORMS).map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
+  $('#k-tujuan').innerHTML = Object.entries(GOALS).map(([k,v])=>`<option value="${esc(k)}">${esc(v.l)}</option>`).join('');
+  $('#chips-gaya').innerHTML = Object.entries(TONES).map(([k,t])=>chipHTML(k,t.l)).join('');
+  $('#quick-grid').innerHTML = QUICK.map((q,i)=>`<button class="quick-btn" type="button" data-quick="${i}" aria-label="${esc(q.l)} untuk ${esc(q.plat)}"><div class="quick-ico" aria-hidden="true">${q.icon}</div><div class="quick-label">${esc(q.l)}</div><div class="quick-plat">${esc(q.plat)}</div></button>`).join('');
+}
+function hydrate(root=document){
+  $$('[data-bind]',root).forEach(el=>{
+    const v=getPath(S, el.dataset.bind);
+    if(el.matches('.opt-grid,.chips')) $$('[data-value]',el).forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.value)===String(v)));
+    else if(v!==undefined && el.value!==v) el.value=v;
+  });
+}
+let dirty=false;
+function updateCount(){ const v=$('#prompt-konten').value; $('[data-count="prompt-konten"]').textContent=`${v.length.toLocaleString('id-ID')} karakter · ${v.trim()?v.trim().split(/\s+/).length:0} kata`; }
+function renderKonten(){
+  if(dirty){ $('#dirty-konten').hidden=false; return; }
+  $('#prompt-konten').value=promptKonten(S.konten); updateCount();
+}
+function rebuild(){ dirty=false; $('#dirty-konten').hidden=true; renderKonten(); }
+
+/* Link ChatGPT dengan prompt terisi.
+   ?q= gagal untuk prompt panjang (URL kepanjangan untuk server),
+   jadi prompt panjang dikirim lewat #?q= (bagian hash tidak dikirim ke server). */
+function chatgptUrl(text){
+  if(text.length > CONFIG.maxPrefillChars) return CONFIG.urls.chatgpt;
+  const q = encodeURIComponent(text);
+  return text.length <= CONFIG.shortQueryChars ? CONFIG.urls.chatgpt+'?q='+q : CONFIG.urls.chatgpt+'#?q='+q;
+}
+function sendChatGPT(text){
+  if(!text.trim()) return toast('Prompt masih kosong.');
+  const copied = copyForHandoff(text);
+  const url = chatgptUrl(text);
+  const ok = openTab(url);
+  if(!ok) return popupBlocked(url, copied);
+  toast(text.length<=CONFIG.maxPrefillChars ? '🚀 ChatGPT terbuka. Kalau kotak chat kosong, tempel saja (prompt sudah disalin).' : '🚀 ChatGPT terbuka. Prompt panjang, jadi tempel (paste) di kotak chat.', 4500);
+}
+function sendGemini(text){
+  if(!text.trim()) return toast('Prompt masih kosong.');
+  const copied = copyForHandoff(text);
+  const ok = openTab(CONFIG.urls.gemini);
+  if(!ok) return popupBlocked(CONFIG.urls.gemini, copied);
+  toast(copied ? '✨ Gemini terbuka. Prompt sudah disalin, tinggal tempel (paste) lalu kirim.' : '✨ Gemini terbuka. Salin prompt dulu dengan tombol Salin.', 4500);
+}
+function popupBlocked(url, copied){
+  openModal('Tab baru diblokir browser',
+    `<p class="g-desc">Browser kamu memblokir pembukaan tab baru. ${copied?'Prompt <strong>sudah disalin</strong>. ':''}Klik tombol di bawah untuk membuka secara manual.</p>`,
+    [{l:'🔗 Buka Sekarang',cls:'btn-copy',fn:()=>{ window.open(url,'_blank'); closeModal(); }},{l:'Tutup',cls:'btn-outline',fn:closeModal}]);
+}
+
+let lastFocus=null;
+function openModal(title, html, buttons=[]){
+  lastFocus=document.activeElement;
+  $('#modal-title').textContent=title; $('#modal-body').innerHTML=html;
+  const foot=$('#modal-foot'); foot.innerHTML='';
+  buttons.forEach(b=>{ const el=document.createElement('button'); el.type='button'; el.className='btn '+(b.cls||'btn-outline'); el.innerHTML=b.l; el.addEventListener('click',b.fn); foot.appendChild(el); });
+  foot.hidden=!buttons.length;
+  const ov=$('#modal'); ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+  setTimeout(()=>$('#modal-close').focus(),50);
+}
+function closeModal(){ const ov=$('#modal'); ov.classList.remove('open'); ov.setAttribute('aria-hidden','true'); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+
+
+/* =========================================================
+   EVENT
+   ========================================================= */
+function gasQuick(i){
+  const q=QUICK[i];
+  Object.assign(S.konten,{fitur:q.fitur,platform:q.plat,tujuan:q.tujuan});
+  if(q.topik && !S.konten.produk.trim()) S.konten.produk=q.topik;
+  hydrate(); rebuild(); save();
+  toast(`⚡ Prompt "${q.l}" siap!`);
+  if(window.matchMedia('(max-width:960px)').matches) $('#card-prompt-konten').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function applyPrefs(){
+  document.documentElement.classList.toggle('font-large', S.prefs.font);
+  document.body.classList.toggle('high-contrast', S.prefs.contrast);
+  $('#btn-font').setAttribute('aria-pressed', S.prefs.font); $('#btn-font').textContent = S.prefs.font?'🔡 Teks Normal':'🔡 Teks Besar';
+  $('#btn-contrast').setAttribute('aria-pressed', S.prefs.contrast);
+  requestAnimationFrame(()=>document.documentElement.style.setProperty('--bar-h', $('.a11y-bar').offsetHeight+'px'));
+}
+function wire(){
+  const onInput = e => {
+    const el=e.target; if(!el.dataset || !el.dataset.bind || el.matches('.opt-grid,.chips')) return;
+    setPath(S, el.dataset.bind, el.value); renderKonten(); save();
+  };
+  document.addEventListener('input', onInput);
+  document.addEventListener('change', e=>{ if(e.target.tagName==='SELECT') onInput(e); });
+  document.addEventListener('click', e=>{
+    const vb=e.target.closest('[data-value]'); const group=vb && vb.closest('.opt-grid[data-bind],.chips[data-bind]');
+    if(vb && group){ setPath(S, group.dataset.bind, vb.dataset.value); $$('[data-value]',group).forEach(b=>b.setAttribute('aria-pressed', b===vb)); renderKonten(); save(); return; }
+    const t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.copy){ copyText($('#'+t.dataset.copy).value).then(ok=>toast(ok?'📋 Prompt disalin! Tempel di AI mana saja.':'Gagal menyalin. Pilih teks lalu tekan Ctrl+C.')); return; }
+    if(t.dataset.send){ const v=$('#'+t.dataset.src).value; t.dataset.send==='gemini'?sendGemini(v):sendChatGPT(v); return; }
+    if(t.dataset.rebuild){ rebuild(); toast('🔄 Prompt disusun ulang dari input terbaru'); return; }
+    if(t.dataset.quick!==undefined){ gasQuick(+t.dataset.quick); return; }
+  });
+  $('#prompt-konten').addEventListener('input',()=>{ dirty=true; updateCount(); });
+  $('#btn-font').addEventListener('click',()=>{ S.prefs.font=!S.prefs.font; applyPrefs(); save(); toast(S.prefs.font?'🔡 Teks diperbesar':'🔡 Teks kembali normal'); });
+  $('#btn-contrast').addEventListener('click',()=>{ S.prefs.contrast=!S.prefs.contrast; applyPrefs(); save(); toast(S.prefs.contrast?'🌓 Kontras tinggi aktif':'🌓 Tampilan normal'); });
+  $('#btn-guide').addEventListener('click',openGuide);
+  $('#modal-close').addEventListener('click',closeModal);
+  $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && $('#modal').classList.contains('open')) closeModal();
+    if(e.key==='Tab' && $('#modal').classList.contains('open')){
+      const f=$$('#modal button').filter(x=>x.offsetParent!==null); if(!f.length) return;
+      const first=f[0], last=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('resize', debounce(()=>document.documentElement.style.setProperty('--bar-h', $('.a11y-bar').offsetHeight+'px'),150));
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+buildStatic(); hydrate(); applyPrefs(); wire(); renderKonten();
+</script>
+</body>
+</html>
